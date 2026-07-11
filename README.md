@@ -1,6 +1,6 @@
 # ⚖️ LexMind — AI-Powered Legal Intelligence Platform
 
-> Analyze any legal document in minutes. Clause risk scoring, obligation mapping, jurisdiction-aware law recommendations, anomaly detection, and a general legal chat assistant — all in a single HTML file.
+> Analyze any legal document in minutes. Clause risk scoring, obligation mapping, jurisdiction-aware law recommendations, anomaly detection, and document Q&A — all in a single HTML file.
 
 ![LexMind Banner](https://img.shields.io/badge/LexMind-Legal%20Intelligence-b8952a?style=for-the-badge&logo=scales&logoColor=white)
 ![Model](https://img.shields.io/badge/Model-LLaMA%203.3--70B-6a5acd?style=for-the-badge)
@@ -39,9 +39,6 @@ Parses all dates and time-bound obligations into a **visual deadline tracker** w
 ### 💬 Document Q&A Chat
 Ask precise questions about the uploaded document and get answers **cited to specific clauses** — grounded in your document, not general knowledge.
 
-### 🗣️ General Legal Chat Assistant
-A fully standalone chat interface — **no document needed**. Ask any legal question across any jurisdiction. Includes quick-topic buttons for common queries like tenant rights, GDPR, wrongful termination, startup IP, and more.
-
 ### 📊 Risk Dashboard
 At-a-glance overview showing overall **risk score (0–100)**, total clauses, high-risk clause count, total obligations, and deadline count.
 
@@ -74,10 +71,10 @@ open index.html
 ### Option 2 — VS Code Live Server
 ```bash
 # 1. Clone the repo
-git clone https://github.com/YOUR_USERNAME/lexmind.git
+git clone https://github.com/himanibhyan/lexmind-ai.git
 
 # 2. Open in VS Code
-code lexmind
+code lexmind-ai
 
 # 3. Right-click index.html → "Open with Live Server"
 ```
@@ -173,8 +170,11 @@ MIT License — free to use, modify, and distribute.
 
 ---
 
-## 👤 Author
+## 👩‍💻 Author
 
-Built by **[Your Name]**
-- GitHub: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
-- LinkedIn: [Your LinkedIn](https://linkedin.com/in/YOUR_PROFILE)
+**Himani Bhyan**
+
+AI/ML Student passionate about building AI-powered products at the intersection of machine learning, legal technology, and intelligent systems.
+
+- GitHub: https://github.com/himanibhyan
+- LinkedIn: https://www.linkedin.com/in/himani-bhyan-64b910321/
