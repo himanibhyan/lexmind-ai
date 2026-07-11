@@ -870,19 +870,6 @@
   }
 
   /* API key notice */
-  .api-notice {
-    background: var(--gold-light);
-    border: 1px solid #d4a83a;
-    border-radius: 8px;
-    padding: 12px 16px;
-    font-size: 13px;
-    color: var(--gold-dark);
-    margin-bottom: 16px;
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-  }
-
   .api-key-input-row {
     display: flex;
     gap: 8px;
@@ -1019,7 +1006,7 @@
   ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
   ::-webkit-scrollbar-thumb:hover { background: var(--border-strong); }
 
-  /* Responsive message when too small */
+  /* Responsive */
   @media (max-width: 900px) {
     .app-layout { grid-template-columns: 240px 1fr; }
     .panel-right { display: none; }
@@ -1099,6 +1086,7 @@
       <button class="tab-btn" onclick="switchTab('obligations')">Obligations</button>
       <button class="tab-btn" onclick="switchTab('laws')">Applicable Laws</button>
       <button class="tab-btn" onclick="switchTab('qa')">Q&amp;A</button>
+      <button class="tab-btn" onclick="switchTab('legalchat')">Legal Chat</button>
     </div>
 
     <div class="tab-content">
@@ -1166,6 +1154,18 @@
           <div class="chat-input-bar">
             <textarea class="chat-input" id="chatInput" placeholder="Ask a question about this document…" rows="1" onkeydown="handleChatKey(event)"></textarea>
             <button class="send-btn" id="sendBtn" onclick="sendChatMessage()">Ask ↵</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Legal Chat Tab -->
+      <div class="tab-pane" id="tab-legalchat" style="padding:0; overflow: hidden;">
+        <div id="legalChatInterface" style="display:flex; flex-direction:column; flex:1; overflow:hidden;">
+          <div class="suggested-qs" id="generalSuggestedQs"></div>
+          <div class="chat-area" id="generalChatArea"></div>
+          <div class="chat-input-bar">
+            <textarea class="chat-input" id="generalChatInput" placeholder="Ask a general legal question…" rows="1" onkeydown="handleGeneralChatKey(event)"></textarea>
+            <button class="send-btn" id="generalSendBtn" onclick="sendGeneralChatMessage()">Ask ↵</button>
           </div>
         </div>
       </div>
@@ -1251,6 +1251,7 @@ let documents = [];
 let activeDocIndex = -1;
 let analysisResult = null;
 let chatHistory = [];
+let generalChatHistory = [];
 
 // Init
 document.getElementById('apiKeyInput').value = apiKey;
@@ -1360,11 +1361,15 @@ uz.addEventListener('drop', async e => {
 
 function switchTab(name) {
   document.querySelectorAll('.tab-btn').forEach((b, i) => {
-    const tabs = ['overview','clauses','obligations','laws','qa'];
+    const tabs = ['overview','clauses','obligations','laws','qa','legalchat'];
     b.classList.toggle('active', tabs[i] === name);
   });
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
+
+  if (name === 'legalchat') {
+    loadGeneralSuggestedQs();
+  }
 }
 
 const loadingMessages = [
@@ -1387,7 +1392,6 @@ async function analyzeDocument() {
     return;
   }
 
-  // Show loading
   document.getElementById('overviewEmpty').style.display = 'none';
   document.getElementById('overviewContent').style.display = 'none';
   document.getElementById('overviewLoading').classList.add('active');
@@ -1481,7 +1485,6 @@ function renderAnalysis(r, doc) {
   analysisResult = r;
   chatHistory = [];
 
-  // Overview
   document.getElementById('overviewEmpty').style.display = 'none';
   const oc = document.getElementById('overviewContent');
   oc.style.display = 'flex';
@@ -1528,13 +1531,11 @@ function renderAnalysis(r, doc) {
     </div>
   `;
 
-  // Text preview
   document.getElementById('docTextPreviewSection').innerHTML = `
     <div class="section-heading">Document Preview</div>
     <div class="doc-text-preview">${doc.text.slice(0, 2000)}${doc.text.length > 2000 ? '\n\n[… document continues …]' : ''}</div>
   `;
 
-  // Clauses
   document.getElementById('clausesEmpty').style.display = 'none';
   const cc = document.getElementById('clausesContent');
   cc.style.display = 'flex';
@@ -1551,7 +1552,6 @@ function renderAnalysis(r, doc) {
     </div>
   `).join('');
 
-  // Obligations
   document.getElementById('obligationsEmpty').style.display = 'none';
   const obc = document.getElementById('obligationsContent');
   obc.style.display = 'flex';
@@ -1571,7 +1571,6 @@ function renderAnalysis(r, doc) {
     </div>
   `).join('');
 
-  // Laws
   document.getElementById('lawsEmpty').style.display = 'none';
   const lc = document.getElementById('lawsContent');
   lc.style.display = 'flex';
@@ -1588,7 +1587,6 @@ function renderAnalysis(r, doc) {
     </div>
   `).join('');
 
-  // Anomalies
   const al = document.getElementById('anomalyList');
   const allAnomalies = [...(r.anomalies || []), ...(r.contradictions || []).map(c => ({
     type: 'contradiction', description: c.title, detail: c.analysis
@@ -1623,7 +1621,6 @@ function renderAnalysis(r, doc) {
     al.innerHTML = '<div style="text-align:center; padding:20px; color:var(--ink-faint); font-size:13px;">No anomalies detected.</div>';
   }
 
-  // Deadlines
   const dl = document.getElementById('deadlineList');
   if (r.deadlines?.length) {
     dl.innerHTML = r.deadlines.map(d => `
@@ -1641,7 +1638,6 @@ function renderAnalysis(r, doc) {
     `).join('');
   }
 
-  // Q&A
   document.getElementById('qaEmpty').style.display = 'none';
   document.getElementById('qaInterface').style.display = 'flex';
 
@@ -1729,7 +1725,6 @@ Answer questions precisely, cite specific clauses or sections, and flag any lega
     const answer = data.choices[0].message.content;
     chatHistory.push({ role: 'assistant', content: answer });
 
-    // Split citation from answer
     const citationMatch = answer.match(/📌 Citation:(.*)/s);
     const mainAnswer = citationMatch ? answer.replace(citationMatch[0], '').trim() : answer;
     const citation = citationMatch ? citationMatch[1].trim() : null;
@@ -1754,12 +1749,125 @@ Answer questions precisely, cite specific clauses or sections, and flag any lega
   chatArea.scrollTop = chatArea.scrollHeight;
 }
 
+// ─── General Legal Chat Functions ───
+function handleGeneralChatKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendGeneralChatMessage();
+  }
+}
+
+async function sendGeneralChatMessage() {
+  const input = document.getElementById('generalChatInput');
+  const q = input.value.trim();
+  if (!q) return;
+  if (!apiKey) { alert('Please enter your Groq API key first.'); return; }
+
+  input.value = '';
+  const chatArea = document.getElementById('generalChatArea');
+
+  generalChatHistory.push({ role: 'user', content: q });
+
+  chatArea.innerHTML += `
+    <div class="chat-msg user">
+      <div class="chat-bubble">${escHtml(q)}</div>
+    </div>
+    <div class="chat-msg assistant" id="generalThinkingMsg">
+      <div class="chat-bubble" style="padding: 8px 16px;">
+        <div class="thinking-indicator">
+          <div class="thinking-dot"></div>
+          <div class="thinking-dot"></div>
+          <div class="thinking-dot"></div>
+        </div>
+      </div>
+    </div>
+  `;
+  chatArea.scrollTop = chatArea.scrollHeight;
+  document.getElementById('generalSendBtn').disabled = true;
+
+  const systemPrompt = `You are LexMind, a general legal assistant. Answer questions related to law, legal systems, jurisdictions, rights, obligations, and legal procedures accurately. Provide citations to relevant laws or cases where applicable. If you don't have enough information, state that clearly. Respond in clear, concise language suitable for non-lawyers.`;
+
+  try {
+    const messages = [
+      { role: 'system', content: systemPrompt },
+      ...generalChatHistory.slice(-10)
+    ];
+
+    const resp = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        max_tokens: 1000,
+        temperature: 0.2,
+        messages: messages
+      })
+    });
+
+    const data = await resp.json();
+    if (data.error) throw new Error(data.error.message);
+
+    const answer = data.choices[0].message.content;
+    generalChatHistory.push({ role: 'assistant', content: answer });
+
+    const thinkingMsg = document.getElementById('generalThinkingMsg');
+    if (thinkingMsg) {
+      thinkingMsg.outerHTML = `
+        <div class="chat-msg assistant">
+          <div class="chat-bubble">
+            ${escHtml(answer).replace(/\n/g, '<br>')}
+          </div>
+        </div>
+      `;
+    }
+  } catch (err) {
+    const thinkingMsg = document.getElementById('generalThinkingMsg');
+    if (thinkingMsg) {
+      thinkingMsg.outerHTML = `
+        <div class="chat-msg assistant">
+          <div class="chat-bubble" style="color: var(--crimson);">Error: ${escHtml(err.message)}</div>
+        </div>
+      `;
+    }
+  }
+
+  document.getElementById('generalSendBtn').disabled = false;
+  chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function askGeneralSuggested(q) {
+  document.getElementById('generalChatInput').value = q;
+  sendGeneralChatMessage();
+}
+
+function loadGeneralSuggestedQs() {
+  const sqEl = document.getElementById('generalSuggestedQs');
+  if (sqEl.children.length > 0) return;
+  const generalQs = [
+    "What are the basic employee rights in India?",
+    "How enforceable are non-compete clauses in California?",
+    "What's the difference between civil and criminal law?",
+    "How to file a consumer complaint in India?",
+    "What are the key provisions of the GDPR?"
+  ];
+  sqEl.innerHTML = generalQs.map(q =>
+    `<button class="suggested-q" onclick="askGeneralSuggested('${q.replace(/'/g, "\\'")}')">💬 ${q}</button>`
+  ).join('');
+}
+
 function escHtml(t) {
   return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-// Auto-resize textarea
 document.getElementById('chatInput').addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+});
+
+document.getElementById('generalChatInput').addEventListener('input', function() {
   this.style.height = 'auto';
   this.style.height = Math.min(this.scrollHeight, 120) + 'px';
 });
