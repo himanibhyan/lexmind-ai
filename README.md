@@ -1,6 +1,6 @@
 # ⚖️ LexMind — AI-Powered Legal Intelligence Platform
 
-> Analyze any legal document in minutes. Clause risk scoring, obligation mapping, jurisdiction-aware law recommendations, anomaly detection, and document Q&A — all in a single HTML file.
+> Analyze any legal document in minutes. Clause risk scoring, obligation mapping, jurisdiction-aware law recommendations, anomaly detection, and a general legal chat assistant — all in a single HTML file.
 
 ![LexMind Banner](https://img.shields.io/badge/LexMind-Legal%20Intelligence-b8952a?style=for-the-badge&logo=scales&logoColor=white)
 ![Model](https://img.shields.io/badge/Model-LLaMA%203.3--70B-6a5acd?style=for-the-badge)
@@ -38,6 +38,9 @@ Parses all dates and time-bound obligations into a **visual deadline tracker** w
 
 ### 💬 Document Q&A Chat
 Ask precise questions about the uploaded document and get answers **cited to specific clauses** — grounded in your document, not general knowledge.
+
+### 🗣️ General Legal Chat Assistant
+A fully standalone chat interface — **no document needed**. Ask any legal question across any jurisdiction. Includes quick-topic buttons for common queries like tenant rights, GDPR, wrongful termination, startup IP, and more.
 
 ### 📊 Risk Dashboard
 At-a-glance overview showing overall **risk score (0–100)**, total clauses, high-risk clause count, total obligations, and deadline count.
