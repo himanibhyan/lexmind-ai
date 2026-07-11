@@ -1,17 +1,29 @@
-# ⚖️ LexMind — AI-Powered Legal Intelligence Platform
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║  BANNER IMAGE PLACEHOLDER                               ║
+  ║  Replace the line below with your own banner:           ║
+  ║  ![LexMind Banner](assets/banner.png)                   ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
 
-> Analyze any legal document in minutes. Clause risk scoring, obligation mapping, jurisdiction-aware law recommendations, anomaly detection, and a general legal chat assistant — all in a single HTML file.
+<p align="center">
+  <h1 align="center">⚖️ LexMind</h1>
+  <p align="center"><strong>AI-Powered Legal Intelligence Platform</strong></p>
+  <p align="center">Analyze any legal document in minutes. Clause risk scoring, obligation mapping, jurisdiction-aware law recommendations, anomaly detection, and a general legal chat assistant — all in a single HTML file.</p>
+</p>
 
-![LexMind Banner](https://img.shields.io/badge/LexMind-Legal%20Intelligence-b8952a?style=for-the-badge&logo=scales&logoColor=white)
-![Model](https://img.shields.io/badge/Model-LLaMA%203.3--70B-6a5acd?style=for-the-badge)
-![API](https://img.shields.io/badge/API-Groq-ff6b35?style=for-the-badge)
-![No Dependencies](https://img.shields.io/badge/Dependencies-Zero-3a8a5a?style=for-the-badge)
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/LLaMA%203.3--70B-6a5acd?style=for-the-badge" alt="LLaMA 3.3-70B">
+  <img src="https://img.shields.io/badge/Groq%20API-ff6b35?style=for-the-badge" alt="Groq API">
+  <img src="https://img.shields.io/badge/Dependencies-Zero-3a8a5a?style=for-the-badge" alt="Zero Dependencies">
+  <img src="https://img.shields.io/github/license/himanibhyan/lexmind-ai?style=for-the-badge&color=b8952a" alt="MIT License">
+</p>
 
----
-
-## 🚀 Live Demo
-
-Just open `index.html` in your browser. No install. No server. No setup.
+<p align="center">
+  <a href="https://himanibhyan.github.io/lexmind-ai/"><strong>🚀 Live Demo</strong></a>
+</p>
 
 ---
 
