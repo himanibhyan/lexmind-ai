@@ -15,6 +15,40 @@ Just open `index.html` in your browser. No install. No server. No setup.
 
 ---
 
+## 📸 Screenshots
+
+### Overview
+At-a-glance dashboard showing document type, risk score, key metrics, and plain-language summary.
+
+![Overview](assets/screenshots/overview.png)
+
+### Clause Analysis
+Every clause extracted and scored as High, Medium, or Low risk with color-coded indicators and detailed explanations.
+
+![Clause Analysis](assets/screenshots/clause-analysis.png)
+
+### Obligation Mapping
+All obligations structured into a visual map — who owes what to whom, categorized by type with deadlines.
+
+![Obligations](assets/screenshots/obligations.png)
+
+### Applicable Laws
+Jurisdiction-aware recommendations for relevant acts, statutes, and specific legal sections.
+
+![Applicable Laws](assets/screenshots/applicable-laws.png)
+
+### Document Q&A
+Ask precise questions about your document and get clause-cited answers grounded in the analyzed text.
+
+![Document Q&A](assets/screenshots/document-qa.png)
+
+### Anomalies & Alerts
+Conflicting clauses, missing provisions, and unusual terms flagged automatically with deadline tracking.
+
+![Anomalies & Alerts](assets/screenshots/anomalies-alerts.png)
+
+---
+
 ## 📸 Features
 
 ### 📄 Document Analysis Engine
